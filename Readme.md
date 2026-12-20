@@ -49,15 +49,33 @@ The Profile Service works with the following data model:
 - **Auth0 account for authentication.**
 
 #### **Configuration**
-- Update Auth0 settings in the `appsettings.json` file for authentication.
-- Configure the database connection string for both development and production environments.
 
-Running the Service
+Secrets are **not** stored in `appsettings.json`. Supply them through .NET user secrets when running locally, or through App Service settings (environment variables) on Azure.
 
-Clone the repository: git clone https://github.com/danielmorodolu/ThamcoProfiles.git cd ThamcoProducts
+| Setting | Environment variable on Azure |
+|---|---|
+| `ConnectionStrings:ProfileContext` (production SQL Server) | `ConnectionStrings__ProfileContext` |
+| `Auth0:ClientSecret` | `Auth0__ClientSecret` |
+| `WebServices:Auth0:ClientSecret` | `WebServices__Auth0__ClientSecret` |
 
-Install dependencies: dotnet restore
+Local development uses SQLite and a fake product service, so only the Auth0 login secret is needed:
 
-Run application dotnet run Testing
+```bash
+cd ProfileService
+dotnet user-secrets set "Auth0:ClientSecret" "<your Auth0 client secret>"
+```
 
-Run unit tests using the following command: dotnet test
+### **Running the Service**
+
+```bash
+git clone https://github.com/danielmorodolu/ThamcoProfiles.git
+cd ThamcoProfiles
+dotnet restore
+dotnet run --project ProfileService
+```
+
+### **Testing**
+
+```bash
+dotnet test
+```

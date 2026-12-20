@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable> <!-- Enable nullable reference types for safety -->
     <ImplicitUsings>enable</ImplicitUsings> <!-- Auto-import common namespaces -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile> <!-- Enable XML documentation -->
+    <UserSecretsId>67076a2f-42c6-4145-8c1c-a6498b245ca4</UserSecretsId> <!-- Local secrets: dotnet user-secrets -->
   </PropertyGroup>
 
   <ItemGroup>
